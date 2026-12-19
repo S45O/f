@@ -1,0 +1,119 @@
+Q 1)
+const express = require('express');
+const app = express();
+const PORT = 3000;
+
+app.use(express.json());
+
+let movies = [];
+
+app.post('/movies', (req, res) => {
+    const { name, director, year } = req.body;
+    if (!name || !director || !year) {
+        return res.status(400).json({
+            message: "Movie details required"
+        });
+    }
+    const newMovie = {
+        id: movies.length > 0 ? movies[movies.length - 1].id + 1 : 1,
+        name,
+        director,
+        year
+    };
+    movies.push(newMovie);
+    res.status(201).json({
+        message: "Movie created successfully",
+        movie: newMovie
+    });
+});
+
+app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+});
+install postman->sudo snap install postman->postman
+open it without login
+select GET->then paste linkhttp://localhost:3000/movie->select post->body->raw->json->enter new data->select GET to display records
+
+
+Q 2)
+npm install -g @angular/cli
+
+ng new my-app
+cd my-app
+
+ng generate component display-data
+
+src/app/display-data/display-data.ts
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule],
+  template: `
+    <h2>Basketball Students</h2>
+    <p *ngFor="let name of players">{{ name }}</p>
+  `
+})
+export class AppComponent {
+  students = [
+    { name: 'Amit', game: 'Basketball' },
+    { name: 'Rahul', game: 'Cricket' },
+    { name: 'Sneha', game: 'Basketball' }
+  ];
+
+  players = this.students
+    .filter(s => s.game === 'Basketball')
+    .map(s => s.name);
+}
+
+src/app/app.ts
+
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-root',
+  imports: [CommonModule],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+
+  students = [
+    { name: 'Rahul', sport: 'Basketball' },
+    { name: 'Amit', sport: 'Cricket' },
+    { name: 'Priya', sport: 'Basketball' },
+    { name: 'Sneha', sport: 'Football' },
+    { name: 'Rohan', sport: 'Basketball' }
+  ];
+
+  basketballPlayers = this.students
+    .filter(student => student.sport === 'Basketball')
+    .map(student => student.name);
+
+}
+
+src/app/app.html
+
+<h2>Students Who Play Basketball</h2>
+
+<ul>
+  <li *ngFor="let name of basketballPlayers">
+    {{ name }}
+  </li>
+</ul>
+
+
+src/app/display-data/display-data.css
+h2 {
+  color: blue;
+}
+li {
+  font-size: 18px;
+  margin: 10px;
+}
+
+ng serve
+
