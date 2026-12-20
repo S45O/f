@@ -4,10 +4,8 @@ const app = express();
 
 app.use(express.json());
 
-// Store products
 let products = [];
 
-// CREATE operation - Add a new product
 app.post('/products', (req, res) => {
     const product = {
         id: products.length + 1,
@@ -23,12 +21,10 @@ app.post('/products', (req, res) => {
     });
 });
 
-// READ operation - Get all products
 app.get('/products', (req, res) => {
     res.json(products);
 });
 
-// READ operation - Get product by ID
 app.get('/products/:id', (req, res) => {
     const id = parseInt(req.params.id);
     const product = products.find(p => p.id === id);
